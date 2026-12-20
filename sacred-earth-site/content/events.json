@@ -1,0 +1,17 @@
+{
+  "_howto": "Events list. Each event needs a title and a date (YYYY-MM-DD). Events disappear from the site automatically the day after they happen, so old ones can stay here. Everything else is optional. 'links' are buttons, e.g. a sign-up form or Eventbrite page.",
+  "events": [
+    {
+      "title": "Sacred Earth × Charlee Girl Launch Party",
+      "date": "2026-04-11",
+      "time": "4 – 7 PM",
+      "location": "Integrated Healing Centers",
+      "address": "750 Merrill Rd, Washington, UT 84780",
+      "description": "An evening of community, movement and earth: a local vendor market with 10+ makers, guided breathwork and meditation, and ecstatic dance. Free admission, all ages.",
+      "links": [
+        { "label": "Register & Sign Waiver", "url": "https://forms.gle/F5tveUxmYUZfvgTR7" },
+        { "label": "View on Eventbrite", "url": "https://www.eventbrite.com/e/sacred-earth-charlee-girl-launch-party-tickets-1984387922695" }
+      ]
+    }
+  ]
+}

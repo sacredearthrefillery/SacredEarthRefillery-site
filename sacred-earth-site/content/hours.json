@@ -1,0 +1,16 @@
+{
+  "_howto": "Shop address and weekly hours. Keep all seven days; write 'Closed' for days off. 'note' is a short line shown under the hours (holiday closures, etc.). Keep this matching the Google Business listing.",
+  "address": "231 E 100 S, St. George, UT 84770",
+  "phone": "(435) 229-4080",
+  "mapLink": "https://maps.app.goo.gl/q9KhMn8spr1ZE158A",
+  "hours": [
+    { "day": "Monday", "hours": "Closed" },
+    { "day": "Tuesday", "hours": "2 – 6 PM" },
+    { "day": "Wednesday", "hours": "2 – 6 PM" },
+    { "day": "Thursday", "hours": "2 – 6 PM" },
+    { "day": "Friday", "hours": "2 – 6 PM" },
+    { "day": "Saturday", "hours": "10 AM – 4 PM" },
+    { "day": "Sunday", "hours": "Closed" }
+  ],
+  "note": "Holiday hours may differ — follow us on Instagram for updates."
+}
