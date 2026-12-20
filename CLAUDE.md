@@ -1,6 +1,6 @@
 # Sacred Earth Refillery website — notes for Claude
 
-This is the website for Sacred Earth Refillery, a zero-waste refill shop at 231 E 100 S, St. George, Utah (it started as a mobile refill trailer named "Gwen"). It is a plain static site: HTML, one CSS file and one small JS file. There is no build step and no framework. Every commit to the `main` branch goes live on sacredearthrefillery.com automatically (Porkbun Static Hosting with GitHub Connect).
+This is the website for Sacred Earth Refillery, a zero-waste refill shop at 231 E 100 S, St. George, Utah (it started as a mobile refill trailer named "Gwen"). It is a plain static site: HTML, one CSS file and one small JS file. There is no build step and no framework. Every commit to the `main` branch goes live on sacredearthrefillery.com automatically (GitHub Pages; the domain and DNS stay at Porkbun). Keep the `CNAME` file in the repository root.
 
 The person asking for changes is the business owner, not a developer. Keep explanations plain, make the change, commit it to `main` with a clear message, and tell them it will be live in a minute or two.
 

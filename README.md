@@ -18,5 +18,5 @@ Claude makes the edit and saves it to GitHub, and the live site updates within a
 ## How it's hosted
 
 - Code: this GitHub repository (`main` branch).
-- Hosting: Porkbun Static Hosting, connected to this repository with GitHub Connect, so every commit to `main` goes live.
-- Domain and DNS: Porkbun. Email forwarding (MX records) is also at Porkbun. Leave those records alone.
+- Hosting: GitHub Pages (free), publishing the `main` branch, so every commit to `main` goes live. The `CNAME` file holds the domain name; leave it in place.
+- Domain and DNS: Porkbun. The website records point at GitHub Pages. Email forwarding (MX records) is also at Porkbun. Leave those records alone.
