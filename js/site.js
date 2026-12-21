@@ -126,4 +126,60 @@ document.documentElement.classList.add("js");
   /* ----- Footer year ----- */
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
+
+  /* ----- Hand-picked Instagram posts: show arrows when there's more than one ----- */
+  var track = document.getElementById("insta-feed");
+  if (track && !track.getAttribute("data-feed") && track.querySelectorAll(".insta-slide").length > 1) {
+    document.querySelectorAll(".insta-arrow").forEach(function (b) {
+      b.hidden = false;
+      b.addEventListener("click", function () {
+        var slide = track.querySelector(".insta-slide");
+        track.scrollBy({ left: +b.getAttribute("data-dir") * ((slide ? slide.getBoundingClientRect().width : 340) + 18) });
+      });
+    });
+  }
+
+  /* ----- Instagram feed (homepage) -----
+     Reads a Behold.so JSON feed link from data-feed on #insta-feed.
+     With no link, the "See our latest posts" card stays. */
+  var insta = document.getElementById("insta-feed");
+  var feedUrl = insta && insta.getAttribute("data-feed");
+  if (insta && feedUrl) {
+    fetch(feedUrl).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
+      var imgOf = function (p) {
+        var sz = p.sizes || {};
+        return (sz.medium && sz.medium.mediaUrl) || p.thumbnailUrl || (p.mediaType !== "VIDEO" && p.mediaUrl) || "";
+      };
+      var posts = (Array.isArray(data) ? data : data.posts || []).filter(imgOf).slice(0, 12);
+      if (!posts.length) return;
+      insta.innerHTML = posts.map(function (p) {
+        var img = imgOf(p);
+        var cap = String(p.prunedCaption || p.caption || "").replace(/\s+/g, " ");
+        if (cap.length > 110) cap = cap.slice(0, 107) + "…";
+        var kind = p.mediaType === "VIDEO" ? "Video" : p.mediaType === "CAROUSEL_ALBUM" ? "More photos" : "";
+        return '<a class="insta-post" href="' + esc(safeUrl(p.permalink)) + '" target="_blank" rel="noopener">' +
+          '<img src="' + esc(safeUrl(img)) + '" alt="' + esc(cap || "Instagram post from Sacred Earth Refillery") + '" loading="lazy">' +
+          (kind ? '<span class="kind">' + kind + "</span>" : "") +
+          (cap ? '<span class="cap">' + esc(cap) + "</span>" : "") + "</a>";
+      }).join("");
+      var arrows = document.querySelectorAll(".insta-arrow");
+      var step = function (dir) {
+        var card = insta.querySelector(".insta-post");
+        var w = card ? card.getBoundingClientRect().width + 18 : 300;
+        var atEnd = insta.scrollLeft + insta.clientWidth >= insta.scrollWidth - 4;
+        if (dir > 0 && atEnd) insta.scrollTo({ left: 0 }); else insta.scrollBy({ left: dir * w });
+      };
+      arrows.forEach(function (b) {
+        b.hidden = false;
+        b.addEventListener("click", function () { step(+b.getAttribute("data-dir")); });
+      });
+      // Gentle auto-slide every 5 seconds; pauses while someone is touching or hovering.
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        var paused = false;
+        ["mouseenter", "touchstart", "focusin"].forEach(function (ev) { insta.addEventListener(ev, function () { paused = true; }, { passive: true }); });
+        ["mouseleave", "touchend", "focusout"].forEach(function (ev) { insta.addEventListener(ev, function () { setTimeout(function () { paused = false; }, 4000); }, { passive: true }); });
+        setInterval(function () { if (!paused && !document.hidden) step(1); }, 5000);
+      }
+    }).catch(function () { /* keep the fallback card */ });
+  }
 })();

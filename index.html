@@ -35,7 +35,7 @@
       { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday"], "opens": "14:00", "closes": "18:00" },
       { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "16:00" }
     ],
-    "sameAs": ["https://www.instagram.com/sacredearthrefillery/", "https://www.youtube.com/@GreenMomentsAdventure"]
+    "sameAs": ["https://www.instagram.com/sacredearthrefillery/"]
   }
   </script>
 </head>
@@ -108,6 +108,31 @@
         </div>
       </div>
     </div>
+    <div class="wrap">
+      <div class="shop-photos">
+        <div class="shop-photos__group">
+          <div class="gallery-head">
+            <h3>Inside the shop</h3>
+            <p>Come say hi, refill, and stay a while.</p>
+          </div>
+          <div class="photo-grid photo-grid--3">
+            <img src="images/shop-refill-wall.webp" alt="The Refills and Eco Goods wall: sage green shelves of refill jugs, plants, baskets and Sacred Earth tote bags" loading="lazy">
+            <img src="images/shop-katie.webp" alt="Katie standing in the sunlit shop behind a big monstera plant" loading="lazy">
+            <img src="images/shop-reloved.webp" alt="Shoppers browsing the Reloved eco curated thrift shelves" loading="lazy">
+          </div>
+        </div>
+        <div class="shop-photos__group">
+          <div class="gallery-head">
+            <h3>Outside</h3>
+            <p>Our porch and garden on 100 South.</p>
+          </div>
+          <div class="photo-grid photo-grid--2">
+            <img src="images/shop-porch.webp" alt="The shop's front porch with a wicker loveseat, wind chimes and a rack of thrifted clothing" loading="lazy">
+            <img src="images/shop-sunset.webp" alt="Orange sunset over the front garden, with a statue, a bench and a lamp post" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- ===================== HOW IT WORKS ===================== -->
@@ -131,13 +156,18 @@
         <div class="step reveal">
           <div class="icon icon--sage"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg></div>
           <h3>Fill up</h3>
-          <p>We weigh your container, you fill what you need, and pay only for what you take.</p>
+          <p>Weigh your empty container first, fill up by the ounce, and we do the math at checkout. You only pay for the product.</p>
         </div>
         <div class="step reveal">
           <div class="icon icon--teal"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19l7-7"/></svg></div>
           <h3>Feel good</h3>
           <p>Every refill means less plastic in the landfill. Small choices, real impact — one container at a time.</p>
         </div>
+      </div>
+      <div class="how-photos">
+        <img class="reveal" src="images/refill-sign.webp" alt="Hand-painted wooden sign in the shop: 1 Tare it, 2 Fill up, 3 Checkout" width="679" height="1200" loading="lazy">
+        <img class="reveal" src="images/refill-shelves.webp" alt="Glass refill jugs of castile soap, dish soap, laundry detergent, shampoo and conditioner with chalkboard price tags" width="900" height="1200" loading="lazy">
+        <img class="reveal" src="images/need-a-jar.webp" alt="Letter board sign reading: Need a jar? We've got you covered" width="666" height="1200" loading="lazy">
       </div>
     </div>
   </section>
@@ -148,50 +178,102 @@
       <div class="section-head">
         <span class="eyebrow">What we carry</span>
         <h2>Honest essentials, nothing extra</h2>
-        <p>Everything we stock is biodegradable, plant-based and sourced with care. No mystery ingredients, no greenwashing — just the good stuff.</p>
+        <p>Refill your everyday essentials by the ounce, and find simple swaps that skip the single-use plastic.</p>
       </div>
-      <div class="cards">
+
+      <!-- Refill menu: per-ounce prices. Update here when prices change. -->
+      <div class="refill-menu reveal">
+        <div class="refill-menu__head">
+          <h3>Refill by the ounce</h3>
+          <p>Bring a clean container (or grab one of ours), fill only what you need, and pay by the ounce.</p>
+        </div>
+        <div class="refill-menu__cols">
+          <div>
+            <h4>Home &amp; cleaning</h4>
+            <ul class="price-list">
+              <li><span>Dish Soap (Unscented)</span><span class="price">$0.40</span></li>
+              <li><span>Automatic Dishwasher Powder</span><span class="price">$0.80</span></li>
+              <li><span>Rinse Aid</span><span class="price">$0.85</span></li>
+              <li><span>Humble Suds All Purpose Cleaner</span><span class="price">$0.50</span></li>
+              <li><span>Glass Cleaner</span><span class="price">$0.20</span></li>
+              <li><span>Organic White Cleaning Vinegar</span><span class="price">$0.20</span></li>
+              <li><span>Laundry Detergent (Hypoallergenic)</span><span class="price">$0.45</span></li>
+              <li><span>Root &amp; Splendor Laundry Detergent</span><span class="price">$0.55</span></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Body &amp; hair</h4>
+            <ul class="price-list">
+              <li><span>Castile Soap</span><span class="price">$0.70</span></li>
+              <li><span>Soothing Shampoo (Tea Tree &amp; Lavender)</span><span class="price">$0.90</span></li>
+              <li><span>Coconut Conditioner (Lavender &amp; Tea Tree)</span><span class="price">$1.00</span></li>
+              <li><span>Coconut Conditioner (Milk &amp; Honey)</span><span class="price">$1.00</span></li>
+              <li><span>Avocado Face &amp; Body Lotion</span><span class="price">$0.90</span></li>
+              <li><span>Toothpaste Tablets</span><span class="price">$9.00</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="refill-note">Prices are per ounce and may change. Ask us in the shop for the latest.</p>
+      </div>
+
+      <div class="gallery-head">
+        <h3>Plastic-free swaps</h3>
+        <p>A few favorites from our shelves. Stop by to see everything.</p>
+      </div>
+      <div class="cards cards--4">
         <div class="card reveal">
-          <h3>Household Essentials</h3>
+          <h3>Kitchen</h3>
           <ul>
-            <li>Cleaning Vinegar (5%)</li>
-            <li>Castile Soap</li>
-            <li>Natural Body Soap</li>
-            <li>Unscented Dish Soap</li>
-            <li>Bamboo Toothbrushes</li>
+            <li>Bamboo dish brushes &amp; refill heads</li>
+            <li>Eco sponges &amp; Swedish dishcloths</li>
+            <li>Beeswax wraps</li>
+            <li>Compostable kitchen bags</li>
+            <li>Steel &amp; bamboo straws</li>
           </ul>
-          <span class="badge">Hypoallergenic Options</span>
         </div>
         <div class="card reveal">
-          <h3>Laundry &amp; Cleaning</h3>
+          <h3>Bath &amp; Body</h3>
           <ul>
-            <li>Glass Cleaner</li>
-            <li>Laundry Detergent</li>
-            <li>Ayurvedic Soap Nut Laundry Detergent</li>
+            <li>Bamboo toothbrushes</li>
+            <li>Charcoal dental floss</li>
+            <li>Refillable deodorant</li>
+            <li>Safety razors</li>
+            <li>Handmade bar soap</li>
           </ul>
-          <span class="badge">Biodegradable</span>
         </div>
         <div class="card reveal">
-          <h3>Handmade Alternatives</h3>
+          <h3>Laundry &amp; Home</h3>
           <ul>
-            <li>Beeswax Wraps</li>
-            <li>Beeswax Hemp Wicks</li>
+            <li>Laundry detergent sheets</li>
+            <li>Wool dryer balls</li>
+            <li>Reusable cotton rounds</li>
+            <li>Glass jars, pumps &amp; spray bottles</li>
+            <li>Mesh market bags</li>
           </ul>
-          <span class="badge">Organic &amp; Local</span>
+        </div>
+        <div class="card reveal">
+          <h3>Pets</h3>
+          <ul>
+            <li>Pet shampoo bars</li>
+            <li>Compostable pet waste bags</li>
+            <li>Collapsible dog bowls</li>
+          </ul>
         </div>
       </div>
 
-      <!-- Soap photo strip -->
+      <!-- Shelf photo strip -->
       <div class="gallery-head">
-        <h3>Handmade soap</h3>
-        <p>Small-batch bars, photographed in the red rock.</p>
+        <h3>On our shelves</h3>
+        <p>Refills, handmade soap and plastic-free swaps for every room.</p>
       </div>
       <div class="gallery">
-        <img src="images/soap1.webp" alt="Handmade bar soap, two-tone lavender and cream, held against red sandstone" loading="lazy">
-        <img src="images/soap2.webp" alt="Handmade bar soap, golden with botanicals, held in a slot canyon" loading="lazy">
-        <img src="images/soap3.webp" alt="Handmade bar soap, sage green with texture, on red rock" loading="lazy">
-        <img src="images/soap4.webp" alt="Handmade bar soap in warm amber tones against swirling sandstone" loading="lazy">
-        <img src="images/soap5.webp" alt="Handmade bar soap, honey gold with embedded botanicals, canyon behind" loading="lazy">
+        <img src="images/refill-conditioner.webp" alt="Refill jugs of coconut conditioner and shampoo with pumps and small metal buckets" loading="lazy">
+        <img src="images/soap-jars.webp" alt="Glass jars of handmade soap: Gardener's Fancy, Lavender, Peppermint Tea Tree and Chocolate Marshmallow" loading="lazy">
+        <img src="images/dish-brush.webp" alt="Bamboo dish brush with plant bristles resting on a bar of soap" loading="lazy">
+        <img src="images/solstice-bars.webp" alt="Solstice botanical cleansing bars for hair and body, wrapped in paper" loading="lazy">
+        <img src="images/zws-goods.webp" alt="Laundry detergent sheets, compostable kitchen bags, wool dryer balls, steel straws and bamboo cotton buds" loading="lazy">
+        <img src="images/goods-flatlay.webp" alt="Eco dish sponges, foaming hand soap refills, bamboo toothbrushes, floss, dish brushes and soap dishes" loading="lazy">
+        <img src="images/gift-box.webp" alt="A gift box of zero-waste goods: mesh bag, agave washcloths, dish soap bar, brush and toothpaste tablets" loading="lazy">
       </div>
     </div>
   </section>
@@ -213,7 +295,51 @@
             <span class="go">See all events →</span>
           </a>
         </div>
-        <a class="more-link" href="https://www.youtube.com/@GreenMomentsAdventure" target="_blank" rel="noopener">Follow the journey on YouTube →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== INSTAGRAM =====================
+       To turn on the live feed, paste your Behold JSON feed link into data-feed below. -->
+  <section class="section section--sand" id="instagram">
+    <div class="wrap">
+      <div class="insta-head">
+        <div>
+          <span class="eyebrow">On Instagram</span>
+          <h2>@sacredearthrefillery</h2>
+        </div>
+        <div class="insta-controls">
+          <button class="insta-arrow" type="button" data-dir="-1" aria-label="Previous posts" hidden>&larr;</button>
+          <button class="insta-arrow" type="button" data-dir="1" aria-label="Next posts" hidden>&rarr;</button>
+          <a class="btn btn--teal" href="https://www.instagram.com/sacredearthrefillery/" target="_blank" rel="noopener">Follow us</a>
+        </div>
+      </div>
+      <!-- Hand-picked posts: copy one insta-slide block per post and change the link (newest first). -->
+      <div class="insta-track" id="insta-feed" data-feed="">
+        <div class="insta-slide">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DgsjlbpEUnQ/" data-instgrm-version="14">
+            <a href="https://www.instagram.com/p/DgsjlbpEUnQ/" target="_blank" rel="noopener">View this post on Instagram</a>
+          </blockquote>
+        </div>
+        <div class="insta-slide">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Df8LBoDGaCz/" data-instgrm-version="14">
+            <a href="https://www.instagram.com/p/Df8LBoDGaCz/" target="_blank" rel="noopener">View this post on Instagram</a>
+          </blockquote>
+        </div>
+        <div class="insta-slide">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DcjoQFmN7Ll/" data-instgrm-version="14">
+            <a href="https://www.instagram.com/reel/DcjoQFmN7Ll/" target="_blank" rel="noopener">View this post on Instagram</a>
+          </blockquote>
+        </div>
+        <div class="insta-slide">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DdHzTJLyMHb/" data-instgrm-version="14">
+            <a href="https://www.instagram.com/reel/DdHzTJLyMHb/" target="_blank" rel="noopener">View this post on Instagram</a>
+          </blockquote>
+        </div>
+        <a class="insta-fallback" href="https://www.instagram.com/sacredearthrefillery/" target="_blank" rel="noopener">
+          <strong>See our latest posts</strong>
+          <span>New arrivals, markets and shop news, all on Instagram →</span>
+        </a>
       </div>
     </div>
   </section>
@@ -221,13 +347,38 @@
   <!-- ===================== OUR STORY ===================== -->
   <section class="section section--brown" id="why">
     <div class="wrap story">
-      <img class="reveal" src="images/katie-ryan.webp" alt="Katie and Ryan, the founders of Sacred Earth Refillery, smiling together in front of a stone wall" width="900" height="1350" loading="lazy">
-      <div class="reveal">
+      <div class="story-photos">
+        <img class="reveal" src="images/katie-ryan.webp" alt="Katie and Ryan, the founders of Sacred Earth Refillery, smiling together in front of a stone wall" width="900" height="1350" loading="lazy">
+        <figure class="story-gwen reveal">
+          <img src="images/gwen.webp" alt="Gwen, the teardrop trailer where Sacred Earth began, open and stocked with refills" width="800" height="1000" loading="lazy">
+          <figcaption>Gwen, our teardrop trailer, where it all began</figcaption>
+        </figure>
+      </div>
+      <div class="story-text">
         <span class="eyebrow">Our story</span>
         <h2>Hi, we're Katie &amp; Ryan.</h2>
-        <p>I spent four years working as a house cleaner, and day after day I kept seeing the amount of waste that came with the products I was using. I was being affected by them on a daily basis, too — from respiratory issues to just feeling a lack of health.</p>
-        <p>Around that time, Ryan was working for a yoga mat company. Together we were learning about Ayurveda, and I was getting into yoga philosophy — learning how to live more in harmony with our bodies, our home and the earth.</p>
-        <p>We'd seen bulk stores, but we didn't see a refillery. So we started researching, and we saw where we could help bring one to life in our community: a place to refill instead of replace, and to show people that being eco-conscious can start with small swaps. We're here to help you make them.</p>
+        <p>I've been cleaning houses for four years, and truly, I love it. Caring for a home is a love language I grew up with, and it's always made me happy to give. But something about it felt so disconnecting. I was using products full of ingredients I couldn't pronounce, things that aren't good for anyone, and I'd leave each house feeling completely depleted. It wasn't one big moment. It built up, house after house, until I couldn't ignore it.</p>
+        <p>What came next felt like inspired action. I started looking up what a refillery even was, how bulk supply chains work, and what it means for products to move in a closed loop. The more I learned, the more it felt like ours to do.</p>
+        <p>Ryan and I met at a TEDx event, and the very next year, my beloved Ryan gave his own TEDx talk on breathwork. Breath and mindfulness are at the heart of our life together. Ryan is a breathwork coach, and between the two of us we do cold exposure, yoga and just about anything that helps us feel alive. I'm an entrepreneur at heart, and we've always been wildly creative together.</p>
+        <p>We spent the first three years of our relationship living in a van. We flow really well together, and we love the freedom the road gives you, but we also wanted to put down roots and build something. So we started small, with Gwen, our teardrop trailer, and took her to local markets. Right away, people told us how much they wanted less plastic. So many had dreamed of a refillery but never seen one come to life. That was all the reassurance we needed. We researched which companies to work with and how to make it all work, and Sacred Earth was born.</p>
+        <blockquote class="story-quote">Our skin is our largest organ. Everything that touches it matters.</blockquote>
+        <p>Ryan puts it best: Ayurveda isn't only about what we eat. It's about everything we take in, and that includes what we put on our skin and what we wear every day. Yoga and Ayurveda taught us that the body is a temple, and that's what Sacred Earth means to us.</p>
+        <aside class="ayur-card">
+          <h3>A little Ayurveda</h3>
+          <dl>
+            <dt>Your skin takes it in</dt>
+            <dd>In Ayurveda, skin is treated as a doorway, not a wall. A common teaching: if you wouldn't eat it, think twice before putting it on your body.</dd>
+            <dt>Ayurvastra: "life cloth"</dt>
+            <dd><em>Ayur</em> means life and <em>vastra</em> means cloth. In this traditional Indian craft, natural fabrics are dyed with plants and herbs like turmeric, neem and indigo instead of synthetic dyes.</dd>
+            <dt>Natural fibers breathe</dt>
+            <dd>Cotton, linen, wool and silk let your skin breathe. Synthetics like polyester are made from plastic, and they shed tiny microfibers every time they're washed.</dd>
+          </dl>
+        </aside>
+        <p>That's why we started Reloved, our eco-curated thrift, with secondhand clothing in natural fibers, kitchen essentials like cutting boards, and gifts that are actually good for you. It's one more way to step away from the plastic that's become so normal.</p>
+        <p>Today we're caretakers of Blooming Heart Village, a beautiful Airbnb property in downtown St. George, and it's where the shop lives. It's a sweet exchange: we get to grow Sacred Earth here while being stewards of this land. And it's become so much more than a refillery. It's a third space, a hub where you can connect with your community, learn together, and see what eco-conscious living looks like in real life.</p>
+        <p>When you walk in, we want you to feel safe, honored, and free to ask anything. We'll probably make you a cup of tea. Smell the shampoo, try the lotion, take your time. Eco-conscious living is something you experience, and the only way to experience it is to do it. I'm still a housekeeper at heart (and by trade), and most days you'll find us caring for the property and running our little shop. Come say hi.</p>
+        <p class="story-sign">With love, Katie &amp; Ryan</p>
+        <a class="btn btn--sun" href="#visit">Come say hi</a>
       </div>
     </div>
   </section>
@@ -241,12 +392,12 @@
     <span class="links">
       <a href="tel:+14352294080">(435) 229-4080</a>
       <a href="https://www.instagram.com/sacredearthrefillery/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.youtube.com/@GreenMomentsAdventure" target="_blank" rel="noopener">YouTube</a>
       <a href="events/">Events</a>
     </span>
   </div>
 </footer>
 
 <script src="js/site.js" defer></script>
+<script async src="https://www.instagram.com/embed.js"></script>
 </body>
 </html>
