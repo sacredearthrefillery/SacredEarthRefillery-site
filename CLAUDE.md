@@ -49,6 +49,11 @@ The person asking for changes is the business owner, not a developer. Keep expla
 - Brand font "Hippie Flower" (FontSpace) appears only inside the logo image. Website headings use Caprasimo (a free 70s-style font the owner chose to go with Hippie Flower; it has one weight, so keep headings at font-weight 400) and body text uses Nunito (Google Fonts). Only add Hippie Flower as a web font if the owner confirms its license allows website use and supplies the font file.
 - The storefront (address, hours) comes before the trailer on the homepage. Gwen, the trailer, and the weekly "Yoga with Ryan" card (Tuesdays 10 AM, also live on Insight Timer in the colder season) are on the Events & Workshops page (`events/index.html`); the homepage `#markets` section is a short teaser. Menu order: Visit the Shop, What We Carry, Our Story, Events & Workshops, Why Refill.
 
+## Search (SEO)
+- The homepage JSON-LD lists the service area (`areaServed`), keywords and the refill catalog; the events page has a weekly Yoga with Ryan `Event`; the Why Refill page has a visible FAQ with matching `FAQPage` JSON-LD. If you change FAQ text, change both.
+- The "a short drive from Washington, Santa Clara, Ivins…" line in the Visit section is the visible service-area text. Keep town names real and nearby.
+- Update `<lastmod>` in `sitemap.xml` when a page changes a lot.
+
 ## Rules
 - Always keep JSON valid (double quotes, commas between items, no trailing comma). Validate before committing.
 - Don't invent business facts (addresses, prices, hours). Ask the owner.
