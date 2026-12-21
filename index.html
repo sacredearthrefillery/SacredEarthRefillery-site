@@ -35,7 +35,7 @@
       { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday"], "opens": "14:00", "closes": "18:00" },
       { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "16:00" }
     ],
-    "sameAs": ["https://www.instagram.com/sacredearthrefillery/", "https://www.youtube.com/@GreenMomentsAdventure"]
+    "sameAs": ["https://www.instagram.com/sacredearthrefillery/"]
   }
   </script>
 </head>
@@ -178,36 +178,86 @@
       <div class="section-head">
         <span class="eyebrow">What we carry</span>
         <h2>Honest essentials, nothing extra</h2>
-        <p>Everything we stock is biodegradable, plant-based and sourced with care. No mystery ingredients, no greenwashing — just the good stuff.</p>
+        <p>Refill your everyday essentials by the ounce, and find simple swaps that skip the single-use plastic.</p>
       </div>
-      <div class="cards">
+
+      <!-- Refill menu: per-ounce prices. Update here when prices change. -->
+      <div class="refill-menu reveal">
+        <div class="refill-menu__head">
+          <h3>Refill by the ounce</h3>
+          <p>Bring a clean container (or grab one of ours), fill only what you need, and pay by the ounce.</p>
+        </div>
+        <div class="refill-menu__cols">
+          <div>
+            <h4>Home &amp; cleaning</h4>
+            <ul class="price-list">
+              <li><span>Dish Soap (Unscented)</span><span class="price">$0.40</span></li>
+              <li><span>Automatic Dishwasher Powder</span><span class="price">$0.80</span></li>
+              <li><span>Rinse Aid</span><span class="price">$0.85</span></li>
+              <li><span>Humble Suds All Purpose Cleaner</span><span class="price">$0.50</span></li>
+              <li><span>Glass Cleaner</span><span class="price">$0.20</span></li>
+              <li><span>Organic White Cleaning Vinegar</span><span class="price">$0.20</span></li>
+              <li><span>Laundry Detergent (Hypoallergenic)</span><span class="price">$0.45</span></li>
+              <li><span>Root &amp; Splendor Laundry Detergent</span><span class="price">$0.55</span></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Body &amp; hair</h4>
+            <ul class="price-list">
+              <li><span>Castile Soap</span><span class="price">$0.70</span></li>
+              <li><span>Soothing Shampoo (Tea Tree &amp; Lavender)</span><span class="price">$0.90</span></li>
+              <li><span>Coconut Conditioner (Lavender &amp; Tea Tree)</span><span class="price">$1.00</span></li>
+              <li><span>Coconut Conditioner (Milk &amp; Honey)</span><span class="price">$1.00</span></li>
+              <li><span>Avocado Face &amp; Body Lotion</span><span class="price">$0.90</span></li>
+              <li><span>Toothpaste Tablets</span><span class="price">$9.00</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="refill-note">Prices are per ounce and may change. Ask us in the shop for the latest.</p>
+      </div>
+
+      <div class="gallery-head">
+        <h3>Plastic-free swaps</h3>
+        <p>A few favorites from our shelves. Stop by to see everything.</p>
+      </div>
+      <div class="cards cards--4">
         <div class="card reveal">
-          <h3>Household Essentials</h3>
+          <h3>Kitchen</h3>
           <ul>
-            <li>Cleaning Vinegar (5%)</li>
-            <li>Castile Soap</li>
-            <li>Natural Body Soap</li>
-            <li>Unscented Dish Soap</li>
-            <li>Bamboo Toothbrushes</li>
+            <li>Bamboo dish brushes &amp; refill heads</li>
+            <li>Eco sponges &amp; Swedish dishcloths</li>
+            <li>Beeswax wraps</li>
+            <li>Compostable kitchen bags</li>
+            <li>Steel &amp; bamboo straws</li>
           </ul>
-          <span class="badge">Hypoallergenic Options</span>
         </div>
         <div class="card reveal">
-          <h3>Laundry &amp; Cleaning</h3>
+          <h3>Bath &amp; Body</h3>
           <ul>
-            <li>Glass Cleaner</li>
-            <li>Laundry Detergent</li>
-            <li>Ayurvedic Soap Nut Laundry Detergent</li>
+            <li>Bamboo toothbrushes</li>
+            <li>Charcoal dental floss</li>
+            <li>Refillable deodorant</li>
+            <li>Safety razors</li>
+            <li>Handmade bar soap</li>
           </ul>
-          <span class="badge">Biodegradable</span>
         </div>
         <div class="card reveal">
-          <h3>Handmade Alternatives</h3>
+          <h3>Laundry &amp; Home</h3>
           <ul>
-            <li>Beeswax Wraps</li>
-            <li>Beeswax Hemp Wicks</li>
+            <li>Laundry detergent sheets</li>
+            <li>Wool dryer balls</li>
+            <li>Reusable cotton rounds</li>
+            <li>Glass jars, pumps &amp; spray bottles</li>
+            <li>Mesh market bags</li>
           </ul>
-          <span class="badge">Organic &amp; Local</span>
+        </div>
+        <div class="card reveal">
+          <h3>Pets</h3>
+          <ul>
+            <li>Pet shampoo bars</li>
+            <li>Compostable pet waste bags</li>
+            <li>Collapsible dog bowls</li>
+          </ul>
         </div>
       </div>
 
@@ -245,7 +295,30 @@
             <span class="go">See all events →</span>
           </a>
         </div>
-        <a class="more-link" href="https://www.youtube.com/@GreenMomentsAdventure" target="_blank" rel="noopener">Follow the journey on YouTube →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== INSTAGRAM =====================
+       To turn on the live feed, paste your Behold JSON feed link into data-feed below. -->
+  <section class="section section--sand" id="instagram">
+    <div class="wrap">
+      <div class="insta-head">
+        <div>
+          <span class="eyebrow">On Instagram</span>
+          <h2>@sacredearthrefillery</h2>
+        </div>
+        <div class="insta-controls">
+          <button class="insta-arrow" type="button" data-dir="-1" aria-label="Previous posts" hidden>&larr;</button>
+          <button class="insta-arrow" type="button" data-dir="1" aria-label="Next posts" hidden>&rarr;</button>
+          <a class="btn btn--teal" href="https://www.instagram.com/sacredearthrefillery/" target="_blank" rel="noopener">Follow us</a>
+        </div>
+      </div>
+      <div class="insta-track" id="insta-feed" data-feed="">
+        <a class="insta-fallback" href="https://www.instagram.com/sacredearthrefillery/" target="_blank" rel="noopener">
+          <strong>See our latest posts</strong>
+          <span>New arrivals, markets and shop news, all on Instagram →</span>
+        </a>
       </div>
     </div>
   </section>
@@ -257,9 +330,12 @@
       <div class="reveal">
         <span class="eyebrow">Our story</span>
         <h2>Hi, we're Katie &amp; Ryan.</h2>
-        <p>I spent four years working as a house cleaner, and day after day I kept seeing the amount of waste that came with the products I was using. I was being affected by them on a daily basis, too — from respiratory issues to just feeling a lack of health.</p>
-        <p>Around that time, Ryan was working for a yoga mat company. Together we were learning about Ayurveda, and I was getting into yoga philosophy — learning how to live more in harmony with our bodies, our home and the earth.</p>
-        <p>We'd seen bulk stores, but we didn't see a refillery. So we started researching, and we saw where we could help bring one to life in our community: a place to refill instead of replace, and to show people that being eco-conscious can start with small swaps. We're here to help you make them.</p>
+        <p>For four years, I cleaned houses for a living. I loved making a home feel fresh and calm, but day after day I saw what came with it: bottle after plastic bottle headed for the trash, and products that left me with respiratory issues and a constant feeling that my body just wasn't well. If this is what "clean" feels like, I thought, something has to change.</p>
+        <p>Around the same time, Ryan was working for a yoga mat company, and together we started learning about Ayurveda. I fell in love with yoga philosophy, and it changed how we looked at everyday life: what we put on our bodies, what we bring into our home, and how all of it touches the earth. We started swapping things out one at a time, and we could feel the difference.</p>
+        <p>We'd shopped at bulk stores, but there was no refillery anywhere near us. So we started researching, and the idea wouldn't let go. We began with Gwen, our little refill trailer, popping up at markets around Southern Utah. Every market, and every chat over a refill, told us people here wanted this too.</p>
+        <p>Now that place is real: a little brick house on 100 South, full of plants, hand-painted signs, rainbows dancing through the windows, and a thrifted corner we call Reloved. Come smell the shampoo before you fill, sit on the porch, ask us anything. Living eco-consciously doesn't have to be perfect. It starts with one small swap, and we'd love to help you make yours.</p>
+        <p class="story-sign">With love, Katie &amp; Ryan</p>
+        <a class="btn btn--sun" href="#visit">Come say hi</a>
       </div>
     </div>
   </section>
@@ -273,7 +349,6 @@
     <span class="links">
       <a href="tel:+14352294080">(435) 229-4080</a>
       <a href="https://www.instagram.com/sacredearthrefillery/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.youtube.com/@GreenMomentsAdventure" target="_blank" rel="noopener">YouTube</a>
       <a href="events/">Events</a>
     </span>
   </div>

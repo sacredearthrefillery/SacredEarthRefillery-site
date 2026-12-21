@@ -12,6 +12,8 @@ The person asking for changes is the business owner, not a developer. Keep expla
 | Events (events page + homepage banner) | `content/events.json` |
 | Homepage text, products list, story, links | `index.html` (sections are marked with `=====` comments) |
 | Events page intro text | `events/index.html` |
+| Refill prices (per ounce) and the "Plastic-free swaps" lists | `index.html`, "WHAT WE CARRY" section. Prices come from the owner's Square item list |
+| Instagram feed | `index.html`, `data-feed` on `#insta-feed`: paste the Behold.so JSON feed link. Empty = a "See our latest posts" card |
 | Colors and fonts | `css/style.css`, the `:root` block at the top |
 | Logo | `images/logo.webp` (big, homepage hero) and `images/logo-small.webp` (header). Tab icon: `images/favicon.svg` |
 | Photos | `images/` — keep the same file names, or update the `src` in `index.html` |
