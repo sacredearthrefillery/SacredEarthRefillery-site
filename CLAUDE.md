@@ -16,7 +16,7 @@ The person asking for changes is the business owner, not a developer. Keep expla
 | Refill prices (per ounce) and the "Plastic-free swaps" lists | `index.html`, "WHAT WE CARRY" section. Prices come from the owner's Square item list |
 | Instagram posts | `index.html`, "INSTAGRAM" section: one `insta-slide` block per hand-picked post (the owner has a personal account, so no automatic feed). If she ever switches to a professional account, a Behold.so JSON link in `data-feed` turns on the automatic feed |
 | Colors and fonts | `css/style.css`, the `:root` block at the top |
-| Logo | `images/logo.webp` (big, homepage hero) and `images/logo-small.webp` (header). Tab icon: `images/favicon.svg` (a flower drawn in the logo style), with `images/favicon-96.png`, `images/apple-touch-icon.png` and `favicon.ico` made from it |
+| Logo | `images/logo.webp` (big, homepage hero) and `images/logo-small.webp` (header). Tab icon: `images/favicon.svg` (a white peace sign on brown, ringed in orange and red-orange), with `images/favicon-96.png`, `images/apple-touch-icon.png` and `favicon.ico` made from it |
 | Photos | `images/` — keep the same file names, or update the `src` in `index.html`. Photos in `.photo-grid`, `.how-photos` and `.gallery` open big when tapped; on computers they show as small side-scrolling strips |
 
 ## Hours format (`content/hours.json`)
@@ -51,7 +51,7 @@ The person asking for changes is the business owner, not a developer. Keep expla
 
 ## Search (SEO)
 - The homepage JSON-LD lists the service area (`areaServed`), keywords and the refill catalog; the events page has a weekly Yoga with Ryan `Event`; the Why Refill page has a visible FAQ with matching `FAQPage` JSON-LD. If you change FAQ text, change both.
-- The "a short drive from Washington, Santa Clara, Ivins…" line in the Visit section is the visible service-area text. Keep town names real and nearby.
+- The "a short drive from Washington, Santa Clara, Ivins, Hurricane… Springdale" line in the Visit section is the visible service-area text. Keep town names real and nearby.
 - Update `<lastmod>` in `sitemap.xml` when a page changes a lot.
 
 ## Rules
