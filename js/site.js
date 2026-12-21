@@ -102,7 +102,9 @@ document.documentElement.classList.add("js");
   if (list) {
     getJSON("content/events.json").then(function (data) {
       var evs = upcoming(data.events);
-      if (!evs.length) return; // the "no events" message stays
+      if (!evs.length) return; // nothing dated coming up: the section stays hidden
+      var sec = document.getElementById("upcoming");
+      if (sec) sec.hidden = false;
       list.innerHTML = evs.map(function (e) {
         var d = parseDate(e.date);
         var url = mapUrl(e);
