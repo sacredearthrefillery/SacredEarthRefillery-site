@@ -244,7 +244,7 @@ blockquote.instagram-media a { font-weight: 800; color: var(--teal); }
 @media (max-width: 860px) { .shop-photos { grid-template-columns: 1fr; gap: 40px; } .photo-grid { gap: 10px; } .photo-grid img { border-radius: 14px; } }
 .how-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
 .how-photos img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 20px; }
-@media (max-width: 600px) { .how-photos { grid-template-columns: 1fr 1fr; } .how-photos img:last-child { display: none; } }
+@media (max-width: 600px) { .how-photos { grid-template-columns: repeat(3, 1fr); gap: 10px; } .how-photos img { border-radius: 14px; } }
 .gallery-head h3 { font-family: var(--display); font-weight: 400; font-size: 1.6rem; }
 .gallery-head p { color: var(--muted); margin: 4px 0 0; }
 .gallery {
