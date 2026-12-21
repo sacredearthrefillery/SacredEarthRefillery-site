@@ -11,7 +11,8 @@ The person asking for changes is the business owner, not a developer. Keep expla
 | Shop address, phone and weekly hours | `content/hours.json` |
 | Events (events page + homepage banner) | `content/events.json` |
 | Homepage text, products list, story, links | `index.html` (sections are marked with `=====` comments) |
-| Events page intro text | `events/index.html` |
+| Events & Workshops page (intro, Yoga with Ryan card, workshops, Gwen at markets) | `events/index.html`. The homepage `#markets` section is a short teaser linking to it |
+| "What makes a refillery different" page (closed-loop diagram, partner makers Rustic Strength and Root & Splendor) | `refillery/index.html`. The moving diagram is run by `js/site.js`. Only closed-loop makers go on this page; Zero Waste Store / ZWS Essentials gets its own section later |
 | Refill prices (per ounce) and the "Plastic-free swaps" lists | `index.html`, "WHAT WE CARRY" section. Prices come from the owner's Square item list |
 | Instagram posts | `index.html`, "INSTAGRAM" section: one `insta-slide` block per hand-picked post (the owner has a personal account, so no automatic feed). If she ever switches to a professional account, a Behold.so JSON link in `data-feed` turns on the automatic feed |
 | Colors and fonts | `css/style.css`, the `:root` block at the top |
@@ -46,7 +47,7 @@ The person asking for changes is the business owner, not a developer. Keep expla
 - Logo: the "Sacred Earth" groovy wordmark with flowers, butterflies and a peace sign. It should be one of the first things visitors see (homepage hero). The logo files have a transparent background; keep them on light backgrounds (cream/sand).
 - Brand colors: #E59A45 orange, #CE5531 red-orange, #9D3122 deep red, #784322 brown, #9BBEA3 sage, #255556 teal, #897D31 olive. They are set as variables in `css/style.css`. Olive and orange are too light for small text on cream: use them for large headings, backgrounds or buttons with dark text.
 - Brand font "Hippie Flower" (FontSpace) appears only inside the logo image. Website headings use Caprasimo (a free 70s-style font the owner chose to go with Hippie Flower; it has one weight, so keep headings at font-weight 400) and body text uses Nunito (Google Fonts). Only add Hippie Flower as a web font if the owner confirms its license allows website use and supplies the font file.
-- The storefront (address, hours) comes before the trailer on the homepage. Gwen, the trailer, and the weekly "Yoga with Ryan" card (Tuesdays 10 AM, also live on Insight Timer in the colder season) are in the "Markets, events & workshops" section (`#markets`).
+- The storefront (address, hours) comes before the trailer on the homepage. Gwen, the trailer, and the weekly "Yoga with Ryan" card (Tuesdays 10 AM, also live on Insight Timer in the colder season) are on the Events & Workshops page (`events/index.html`); the homepage `#markets` section is a short teaser. Menu order: Visit the Shop, What We Carry, Our Story, Events & Workshops, Why Refill.
 
 ## Rules
 - Always keep JSON valid (double quotes, commas between items, no trailing comma). Validate before committing.

@@ -51,8 +51,9 @@
     <ul class="nav">
       <li><a href="#visit">Visit the Shop</a></li>
       <li><a href="#carry">What We Carry</a></li>
-      <li><a href="#markets">Events &amp; Workshops</a></li>
       <li><a href="#why">Our Story</a></li>
+      <li><a href="events/">Events &amp; Workshops</a></li>
+      <li><a href="refillery/">Why Refill</a></li>
       <li><a class="btn btn--solid" href="https://maps.app.goo.gl/q9KhMn8spr1ZE158A" target="_blank" rel="noopener">Get Directions</a></li>
     </ul>
   </div>
@@ -62,6 +63,8 @@
 
   <!-- ===================== HERO (logo first) ===================== -->
   <section class="hero">
+    <!-- Swaying wildflower meadow, drawn by js/site.js -->
+    <canvas class="hero-meadow" aria-hidden="true"></canvas>
     <div class="wrap">
       <span class="pill">Now open · 231 E 100 S, St. George</span>
       <img class="hero-logo" src="images/logo.webp" alt="Sacred Earth logo: groovy lettering with flowers, butterflies and a peace sign" width="1304" height="788" fetchpriority="high">
@@ -169,6 +172,7 @@
         <img class="reveal" src="images/refill-shelves.webp" alt="Glass refill jugs of castile soap, dish soap, laundry detergent, shampoo and conditioner with chalkboard price tags" width="900" height="1200" loading="lazy">
         <img class="reveal" src="images/need-a-jar.webp" alt="Letter board sign reading: Need a jar? We've got you covered" width="666" height="1200" loading="lazy">
       </div>
+      <p class="center" style="margin-top:28px"><a class="more-link" href="refillery/">What makes a refillery different? Explore our closed-loop system &rarr;</a></p>
     </div>
   </section>
 
@@ -278,24 +282,15 @@
     </div>
   </section>
 
-  <!-- ===================== MARKETS & GWEN THE TRAILER ===================== -->
+  <!-- ===================== MARKETS & GWEN THE TRAILER (short teaser; the full details live on events/index.html) ===================== -->
   <section class="section" id="markets">
     <div class="wrap markets-grid">
       <img class="reveal" src="images/gwen.webp" alt="Gwen, the Sacred Earth refill trailer, open and stocked with zero-waste goods" width="800" height="1000" loading="lazy">
       <div class="reveal">
         <span class="eyebrow">Gather with us</span>
         <h2>Markets, events &amp; workshops</h2>
-        <div class="yoga-card">
-          <img src="images/yoga-with-ryan.webp" alt="Flyer: Trauma-informed yoga and breathwork with yoga therapist Ryan Bean. Awareness, choice and nervous system regulation. Tuesdays at 10 AM, live on the Insight Timer app. DM to attend in person at Sacred Earth Refillery; space is limited." width="900" height="1600" loading="lazy">
-          <div class="yoga-head">
-            <small>Every week</small>
-            <h3>Yoga with Ryan</h3>
-            <p class="when">Tuesdays · 10 AM</p>
-          </div>
-          <p class="yoga-desc">Trauma-informed yoga and breathwork for awareness, choice and nervous system regulation, guided by yoga therapist Ryan Bean. Join live on the Insight Timer app, or <a href="https://www.instagram.com/sacredearthrefillery/" target="_blank" rel="noopener">send us a message</a> to join in person at Sacred Earth Refillery. Space is limited.</p>
-        </div>
-        <p>We host other workshops too, and we're excited to partner with community friends who have a vision. If that's you, we'd love to hold the platform for it. <a href="https://www.instagram.com/sacredearthrefillery/" target="_blank" rel="noopener">Send us a message</a>.</p>
-        <p>And Gwen, our refill trailer, still pops up at local markets and community events around Southern Utah.</p>
+        <p>Join yoga therapist Ryan Bean for trauma-informed yoga and breathwork every Tuesday at 10 AM, in the shop or live on Insight Timer. We also host workshops with community partners, and Gwen, our refill trailer, still appears at markets around Southern Utah.</p>
+        <p><a class="btn btn--teal" href="events/">See events &amp; workshops</a></p>
         <!-- Next upcoming event (filled in automatically from content/events.json) -->
         <div class="event-banner" id="event-banner">
           <a href="events/">
