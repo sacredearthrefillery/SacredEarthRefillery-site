@@ -13,6 +13,7 @@ The person asking for changes is the business owner, not a developer. Keep expla
 | Homepage text, products list, story, links | `index.html` (sections are marked with `=====` comments) |
 | Events page intro text | `events/index.html` |
 | Colors and fonts | `css/style.css`, the `:root` block at the top |
+| Logo | `images/logo.webp` (big, homepage hero) and `images/logo-small.webp` (header). Tab icon: `images/favicon.svg` |
 | Photos | `images/` — keep the same file names, or update the `src` in `index.html` |
 
 ## Hours format (`content/hours.json`)
@@ -38,6 +39,12 @@ The person asking for changes is the business owner, not a developer. Keep expla
 ```
 - `date` must be `YYYY-MM-DD`. Past events hide themselves automatically, so there's no need to delete them.
 - The soonest upcoming event also appears as a banner on the homepage.
+
+## Brand kit
+- Logo: the "Sacred Earth" groovy wordmark with flowers, butterflies and a peace sign. It should be one of the first things visitors see (homepage hero). The logo files have a transparent background; keep them on light backgrounds (cream/sand).
+- Brand colors: #E59A45 orange, #CE5531 red-orange, #9D3122 deep red, #784322 brown, #9BBEA3 sage, #255556 teal, #897D31 olive. They are set as variables in `css/style.css`. Olive and orange are too light for small text on cream: use them for large headings, backgrounds or buttons with dark text.
+- Brand font "Hippie Flower" (FontSpace) appears only inside the logo image. Website headings use Fraunces and body text uses Nunito (Google Fonts). Only add Hippie Flower as a web font if the owner confirms its license allows website use and supplies the font file.
+- The storefront (address, hours) comes before the trailer on the homepage. Gwen, the trailer, is in the "Markets & events" section.
 
 ## Rules
 - Always keep JSON valid (double quotes, commas between items, no trailing comma). Validate before committing.
