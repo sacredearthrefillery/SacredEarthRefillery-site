@@ -23,7 +23,7 @@
   --muted: #5A3A22;         /* softer text */
   --dark: #3B2210;          /* footer */
 
-  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --display: "Caprasimo", Georgia, serif;
   --sans: "Nunito", "Helvetica Neue", Arial, sans-serif;
 
   --wrap: 1160px;
@@ -44,7 +44,7 @@ body {
 img { max-width: 100%; display: block; }
 a { color: var(--teal); }
 a:hover { color: var(--red); }
-h1, h2, h3 { font-family: var(--display); font-weight: 700; color: var(--brown); line-height: 1.1; margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; color: var(--brown); line-height: 1.1; margin: 0; }
 h1 { font-size: clamp(2.4rem, 5.5vw, 3.6rem); }
 h2 { font-size: clamp(2rem, 4vw, 2.8rem); }
 h3 { font-family: var(--sans); font-weight: 800; font-size: 1.3rem; }
@@ -54,14 +54,14 @@ p { margin: 0 0 1em; }
 .section { padding: clamp(64px, 9vw, 96px) 0; }
 .section--sand { background: var(--sand); }
 .section--brown { background: var(--brown); color: #F3E3CC; }
-.section--brown h2 { color: #FBF3E4; font-weight: 500; }
+.section--brown h2 { color: #FBF3E4; font-weight: 400; }
 .center { text-align: center; }
 
 /* Small label above a heading, e.g. "How it works" */
 .eyebrow {
   display: block;
   font-family: var(--display);
-  font-weight: 700;
+  font-weight: 400;
   font-size: 1.6rem;
   line-height: 1.2;
   color: var(--olive);
@@ -132,7 +132,9 @@ p { margin: 0 0 1em; }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
 
 /* ---------- Visit the shop ---------- */
-.visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 56px); align-items: center; }
+.visit-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 56px); align-items: center; }
+.storefront { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 28px; }
+.visit-side { display: flex; flex-direction: column; gap: 28px; }
 .visit-info h2 { margin-bottom: 18px; }
 .visit-info .addr { font-size: 1.15rem; margin-bottom: 24px; }
 .visit-info .addr a { color: var(--ink); text-decoration: none; }
@@ -147,7 +149,10 @@ p { margin: 0 0 1em; }
 #hours li.today { font-weight: 800; color: var(--red); }
 #hours li.today .day::after { content: " · today"; font-weight: 700; }
 .schedule-note { font-size: 0.92rem; color: var(--muted); margin: 14px 0 0; }
-@media (max-width: 800px) { .visit-grid { grid-template-columns: 1fr; } }
+@media (max-width: 800px) {
+  .visit-grid { grid-template-columns: 1fr; }
+  .storefront { aspect-ratio: 4 / 3; object-position: center 40%; }
+}
 
 /* ---------- How it works ---------- */
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 44px; }
@@ -177,7 +182,7 @@ p { margin: 0 0 1em; }
 
 /* Soap photo strip */
 .gallery-head { margin: 56px 0 18px; }
-.gallery-head h3 { font-family: var(--display); font-size: 1.6rem; }
+.gallery-head h3 { font-family: var(--display); font-weight: 400; font-size: 1.6rem; }
 .gallery-head p { color: var(--muted); margin: 4px 0 0; }
 .gallery {
   display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 240px);
@@ -210,10 +215,15 @@ p { margin: 0 0 1em; }
 .event-banner .go { display: inline-block; margin-top: 10px; font-weight: 800; color: var(--orange); }
 .more-link { font-weight: 800; color: var(--red); }
 
-/* ---------- Our why ---------- */
-.why { max-width: 860px; margin-inline: auto; text-align: center; }
-.why h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); line-height: 1.3; margin-bottom: 24px; }
-.why p { text-align: left; font-size: 1.05rem; }
+/* ---------- Our story (Katie & Ryan) ---------- */
+.story { display: grid; grid-template-columns: minmax(0, 420px) 1fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
+.story img { width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 28px; }
+.story h2 { margin-bottom: 20px; }
+.story p { font-size: 1.08rem; }
+@media (max-width: 800px) {
+  .story { grid-template-columns: 1fr; }
+  .story img { max-width: 420px; aspect-ratio: 4 / 5; object-position: center 20%; }
+}
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--dark); color: #F3E3CC; padding: 36px 0; font-size: 0.95rem; }
@@ -229,7 +239,7 @@ p { margin: 0 0 1em; }
 .event { display: grid; grid-template-columns: 120px 1fr; gap: 32px; background: var(--card); padding: 32px; border-radius: var(--radius); border-top: 10px solid var(--orange); }
 .event .date { text-align: center; border-right: 2px solid var(--sand); padding-right: 28px; }
 .event .date .mon { font-weight: 800; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); }
-.event .date .num { font-family: var(--display); font-weight: 700; font-size: 3.2rem; color: var(--brown); line-height: 1; }
+.event .date .num { font-family: var(--display); font-weight: 400; font-size: 3.2rem; color: var(--brown); line-height: 1; }
 .event .date .dow { font-size: 0.85rem; color: var(--muted); }
 .event h2 { font-size: 1.8rem; margin-bottom: 8px; }
 .event .when { font-weight: 700; color: var(--teal); margin-bottom: 12px; }

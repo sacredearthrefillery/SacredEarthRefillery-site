@@ -43,7 +43,7 @@ The person asking for changes is the business owner, not a developer. Keep expla
 ## Brand kit
 - Logo: the "Sacred Earth" groovy wordmark with flowers, butterflies and a peace sign. It should be one of the first things visitors see (homepage hero). The logo files have a transparent background; keep them on light backgrounds (cream/sand).
 - Brand colors: #E59A45 orange, #CE5531 red-orange, #9D3122 deep red, #784322 brown, #9BBEA3 sage, #255556 teal, #897D31 olive. They are set as variables in `css/style.css`. Olive and orange are too light for small text on cream: use them for large headings, backgrounds or buttons with dark text.
-- Brand font "Hippie Flower" (FontSpace) appears only inside the logo image. Website headings use Fraunces and body text uses Nunito (Google Fonts). Only add Hippie Flower as a web font if the owner confirms its license allows website use and supplies the font file.
+- Brand font "Hippie Flower" (FontSpace) appears only inside the logo image. Website headings use Caprasimo (a free 70s-style font the owner chose to go with Hippie Flower; it has one weight, so keep headings at font-weight 400) and body text uses Nunito (Google Fonts). Only add Hippie Flower as a web font if the owner confirms its license allows website use and supplies the font file.
 - The storefront (address, hours) comes before the trailer on the homepage. Gwen, the trailer, is in the "Markets & events" section.
 
 ## Rules

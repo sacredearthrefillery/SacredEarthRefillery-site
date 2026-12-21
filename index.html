@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
@@ -32,7 +32,7 @@
     "telephone": "+1-435-229-4080",
     "address": { "@type": "PostalAddress", "streetAddress": "231 E 100 S", "addressLocality": "St. George", "addressRegion": "UT", "postalCode": "84770", "addressCountry": "US" },
     "openingHoursSpecification": [
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday"], "opens": "14:00", "closes": "18:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday"], "opens": "14:00", "closes": "18:00" },
       { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "16:00" }
     ],
     "sameAs": ["https://www.instagram.com/sacredearthrefillery/", "https://www.youtube.com/@GreenMomentsAdventure"]
@@ -63,7 +63,7 @@
   <!-- ===================== HERO (logo first) ===================== -->
   <section class="hero">
     <div class="wrap">
-      <span class="pill">Now open · Our storefront in downtown St. George</span>
+      <span class="pill">Now open · 231 E 100 S, St. George</span>
       <img class="hero-logo" src="images/logo.webp" alt="Sacred Earth logo: groovy lettering with flowers, butterflies and a peace sign" width="1304" height="788" fetchpriority="high">
       <h1>Refill your home, <span class="accent">heal the earth.</span></h1>
       <p class="lead">A zero-waste refill shop for plant-based soaps, cleaners and everyday essentials. Bring your own container, fill what you need, pay by weight.</p>
@@ -78,31 +78,34 @@
   <!-- Address, phone and hours come from content/hours.json -->
   <section class="section section--sand" id="visit">
     <div class="wrap visit-grid">
-      <div class="visit-info reveal">
-        <span class="eyebrow">Come say hi</span>
-        <h2>Visit the Shop</h2>
-        <p class="addr">
-          <a id="shop-address" href="https://maps.app.goo.gl/q9KhMn8spr1ZE158A" target="_blank" rel="noopener">231 E 100 S, St. George, UT 84770</a><br>
-          <a id="shop-phone" href="tel:+14352294080">(435) 229-4080</a>
-        </p>
-        <p>Bring your containers to our refill shop in downtown St. George. Forgot yours? We have jars and bottles on hand.</p>
-        <div class="actions">
-          <a class="btn btn--teal" id="shop-directions" href="https://maps.app.goo.gl/q9KhMn8spr1ZE158A" target="_blank" rel="noopener">Get Directions</a>
-          <a class="btn btn--ghost" href="https://www.instagram.com/sacredearthrefillery/" target="_blank" rel="noopener">Instagram</a>
+      <img class="storefront reveal" src="images/storefront.webp" alt="The Sacred Earth Refillery storefront at 231 E 100 S: a brick cottage with a white front porch, patio seating and an Open sign" width="1019" height="1356" loading="lazy">
+      <div class="visit-side">
+        <div class="visit-info">
+          <span class="eyebrow">Come say hi</span>
+          <h2>Visit the Shop</h2>
+          <p class="addr">
+            <a id="shop-address" href="https://maps.app.goo.gl/q9KhMn8spr1ZE158A" target="_blank" rel="noopener">231 E 100 S, St. George, UT 84770</a><br>
+            <a id="shop-phone" href="tel:+14352294080">(435) 229-4080</a>
+          </p>
+          <p>Bring your containers to our refill shop in downtown St. George. Forgot yours? We've got you covered.</p>
+          <div class="actions">
+            <a class="btn btn--teal" id="shop-directions" href="https://maps.app.goo.gl/q9KhMn8spr1ZE158A" target="_blank" rel="noopener">Get Directions</a>
+            <a class="btn btn--ghost" href="https://www.instagram.com/sacredearthrefillery/" target="_blank" rel="noopener">Instagram</a>
+          </div>
         </div>
-      </div>
-      <div class="hours-card reveal">
-        <h3>Shop Hours</h3>
-        <ul id="hours">
-          <li class="closed"><span class="day">Monday</span><span class="where">Closed</span></li>
-          <li><span class="day">Tuesday</span><span class="where">2 – 6 PM</span></li>
-          <li><span class="day">Wednesday</span><span class="where">2 – 6 PM</span></li>
-          <li><span class="day">Thursday</span><span class="where">2 – 6 PM</span></li>
-          <li><span class="day">Friday</span><span class="where">2 – 6 PM</span></li>
-          <li><span class="day">Saturday</span><span class="where">10 AM – 4 PM</span></li>
-          <li class="closed"><span class="day">Sunday</span><span class="where">Closed</span></li>
-        </ul>
-        <p class="schedule-note" id="hours-note">Holiday hours may differ — follow us on Instagram for updates.</p>
+        <div class="hours-card">
+          <h3>Shop Hours</h3>
+          <ul id="hours">
+            <li class="closed"><span class="day">Monday</span><span class="where">Closed</span></li>
+            <li><span class="day">Tuesday</span><span class="where">2 – 6 PM</span></li>
+            <li><span class="day">Wednesday</span><span class="where">2 – 6 PM</span></li>
+            <li><span class="day">Thursday</span><span class="where">2 – 6 PM</span></li>
+            <li class="closed"><span class="day">Friday</span><span class="where">Closed</span></li>
+            <li><span class="day">Saturday</span><span class="where">10 AM – 4 PM</span></li>
+            <li class="closed"><span class="day">Sunday</span><span class="where">Closed</span></li>
+          </ul>
+          <p class="schedule-note" id="hours-note">Holiday hours may differ — follow us on Instagram for updates.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -123,7 +126,7 @@
         <div class="step reveal">
           <div class="icon icon--flower"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
           <h3>Visit the shop</h3>
-          <p>Stop by our refill shop in downtown St. George, open Tuesday through Saturday.</p>
+          <p>Stop by our refill shop in St. George, open Tuesday through Thursday and Saturday.</p>
         </div>
         <div class="step reveal">
           <div class="icon icon--sage"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg></div>
@@ -215,13 +218,17 @@
     </div>
   </section>
 
-  <!-- ===================== OUR WHY ===================== -->
+  <!-- ===================== OUR STORY ===================== -->
   <section class="section section--brown" id="why">
-    <div class="wrap why reveal">
-      <span class="eyebrow">Our why</span>
-      <h2>“Four years of housekeeping made me realize just how toxic these chemicals are and how much waste they produced.”</h2>
-      <p>Working as a cleaner, I watched plastic pile up and noticed how harsh conventional products were — for families, for animals, for your overall well-being. When I began learning about Ayurveda, I found a different philosophy entirely: that what you put in your home should work with your body and the earth, not against them. I started formulating my own products for my cleaning business and my family, and the difference was undeniable.</p>
-      <p>After researching what was available in Saint George, I saw a gap — and an opportunity. Sacred Earth Refillery was built to close the loop: products you refill instead of replace, containers that come back instead of heading to the landfill. Every item we carry is hand-selected with intention — plant-based, biodegradable, and genuinely good for your home, your family, and the planet.</p>
+    <div class="wrap story">
+      <img class="reveal" src="images/katie-ryan.webp" alt="Katie and Ryan, the founders of Sacred Earth Refillery, smiling together in front of a stone wall" width="900" height="1350" loading="lazy">
+      <div class="reveal">
+        <span class="eyebrow">Our story</span>
+        <h2>Hi, we're Katie &amp; Ryan.</h2>
+        <p>I spent four years working as a house cleaner, and day after day I kept seeing the amount of waste that came with the products I was using. I was being affected by them on a daily basis, too — from respiratory issues to just feeling a lack of health.</p>
+        <p>Around that time, Ryan was working for a yoga mat company. Together we were learning about Ayurveda, and I was getting into yoga philosophy — learning how to live more in harmony with our bodies, our home and the earth.</p>
+        <p>We'd seen bulk stores, but we didn't see a refillery. So we started researching, and we saw where we could help bring one to life in our community: a place to refill instead of replace, and to show people that being eco-conscious can start with small swaps. We're here to help you make them.</p>
+      </div>
     </div>
   </section>
 
