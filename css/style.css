@@ -343,11 +343,20 @@ blockquote.instagram-media a { font-weight: 800; color: var(--teal); }
 .ayur-card dd { margin: 4px 0 0; }
 
 /* Weekly yoga card (Events & workshops) */
-.yoga-card { background: var(--sand); border-radius: 22px; padding: 22px 26px; margin: 6px 0 22px; border-left: 10px solid var(--sage); }
+.yoga-card { background: var(--sand); border-radius: 22px; padding: 18px 22px 18px 18px; margin: 6px 0 22px; border-left: 10px solid var(--sage); display: grid; grid-template-columns: 110px 1fr; gap: 20px; align-items: center; }
+.yoga-card img { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 12px; }
+.yoga-card img { grid-row: span 2; align-self: center; }
+.yoga-head, .yoga-desc { grid-column: 2; }
+.yoga-card { row-gap: 6px; }
+.yoga-card .yoga-desc { margin: 0; font-size: 1rem; }
+@media (max-width: 560px) {
+  .yoga-card { grid-template-columns: 76px 1fr; gap: 14px; padding: 16px; }
+  .yoga-card img { grid-row: auto; }
+  .yoga-desc { grid-column: 1 / -1; }
+}
 .yoga-card small { display: block; font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--red); }
 .yoga-card h3 { font-family: var(--display); font-weight: 400; font-size: 1.6rem; color: var(--teal); margin: 4px 0 2px; }
 .yoga-card .when { font-weight: 800; color: var(--brown); margin: 0 0 8px; font-size: 1rem; }
-.yoga-card p:last-child { margin: 0; font-size: 1rem; }
 
 /* Computers: photo groups become small side-scrolling strips (phones keep the bigger layout) */
 @media (min-width: 861px) {

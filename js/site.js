@@ -185,7 +185,7 @@ document.documentElement.classList.add("js");
 
   /* ----- Tap a photo to see it big ----- */
   var pics = [];
-  document.querySelectorAll(".photo-grid img, .how-photos img, .gallery img").forEach(function (img) {
+  document.querySelectorAll(".photo-grid img, .how-photos img, .gallery img, .yoga-card img").forEach(function (img) {
     pics.push(img); img.classList.add("zoomable"); img.setAttribute("tabindex", "0"); img.setAttribute("role", "button");
   });
   if (pics.length) {
