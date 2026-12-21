@@ -214,6 +214,8 @@ p { margin: 0 0 1em; }
 .insta-track:has(.insta-slide) { grid-auto-columns: minmax(326px, 380px); align-items: start; }
 .insta-slide { scroll-snap-align: start; min-width: 0; }
 .insta-slide .instagram-media { margin: 0 !important; min-width: 0 !important; width: 100% !important; border-radius: 16px !important; }
+blockquote.instagram-media { background: var(--card); min-height: 420px; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; }
+blockquote.instagram-media a { font-weight: 800; color: var(--teal); }
 .insta-track:has(.insta-slide) .insta-fallback { flex-direction: column; align-items: flex-start; justify-content: center; align-self: stretch; scroll-snap-align: start; }
 .insta-fallback { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; background: var(--card); border-radius: 20px; padding: 28px 32px; color: var(--brown); text-decoration: none; border-left: 10px solid var(--orange); }
 .insta-fallback:hover { color: var(--brown); }
