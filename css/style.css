@@ -182,7 +182,13 @@ p { margin: 0 0 1em; }
 
 /* Soap photo strip */
 .gallery-head { margin: 56px 0 18px; }
-#visit .gallery-head { margin-top: 64px; }
+.shop-photos { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; margin-top: 64px; }
+.shop-photos .gallery-head { margin-top: 0; }
+.photo-grid { display: grid; gap: 16px; }
+.photo-grid--3 { grid-template-columns: repeat(3, 1fr); }
+.photo-grid--2 { grid-template-columns: repeat(2, 1fr); }
+.photo-grid img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 20px; }
+@media (max-width: 860px) { .shop-photos { grid-template-columns: 1fr; gap: 40px; } .photo-grid { gap: 10px; } .photo-grid img { border-radius: 14px; } }
 .how-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
 .how-photos img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 20px; }
 @media (max-width: 600px) { .how-photos { grid-template-columns: 1fr 1fr; } .how-photos img:last-child { display: none; } }
