@@ -335,3 +335,9 @@ blockquote.instagram-media a { font-weight: 800; color: var(--teal); }
 }
 
 .story-sign { font-family: var(--display); font-size: 1.4rem; color: var(--orange); margin: 22px 0 18px; }
+.ayur-card { background: rgba(251, 243, 228, .1); border: 2px solid rgba(155, 190, 163, .55); border-radius: 22px; padding: 26px 28px; margin: 26px 0; }
+.ayur-card h3 { font-family: var(--display); font-weight: 400; color: var(--sage); font-size: 1.4rem; margin: 0 0 12px; }
+.ayur-card dl { margin: 0; }
+.ayur-card dt { font-weight: 800; color: var(--orange); margin-top: 14px; }
+.ayur-card dt:first-child { margin-top: 0; }
+.ayur-card dd { margin: 4px 0 0; }
