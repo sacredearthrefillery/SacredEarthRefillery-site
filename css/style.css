@@ -126,7 +126,7 @@ p { margin: 0 0 1em; }
   opacity: .7;
   -webkit-mask-image: linear-gradient(to top, #000 45%, transparent 100%); mask-image: linear-gradient(to top, #000 45%, transparent 100%);
 }
-@media (max-width: 700px) { .hero-meadow { height: 40%; opacity: .55; } }
+@media (max-width: 700px) { .hero-meadow { height: 72%; opacity: .85; -webkit-mask-image: linear-gradient(to top, #000 60%, transparent 100%); mask-image: linear-gradient(to top, #000 60%, transparent 100%); } }
 .hero .wrap { display: flex; flex-direction: column; align-items: center; gap: 22px; max-width: 900px; }
 .pill {
   display: inline-block;
@@ -396,7 +396,7 @@ blockquote.instagram-media a { font-weight: 800; color: var(--teal); }
 /* Soft glow behind the hero text so the meadow never fights the words */
 .hero::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background: radial-gradient(ellipse 42% 32% at 50% 78%, rgba(251, 243, 228, .92) 35%, rgba(251, 243, 228, 0) 100%); }
-@media (max-width: 700px) { .hero::after { background: radial-gradient(ellipse 70% 30% at 50% 85%, rgba(251, 243, 228, .9) 40%, rgba(251, 243, 228, 0) 100%); } }
+@media (max-width: 700px) { .hero::after { background: radial-gradient(ellipse 60% 16% at 50% 62%, rgba(251, 243, 228, .8) 30%, rgba(251, 243, 228, 0) 100%), radial-gradient(ellipse 65% 14% at 50% 86%, rgba(251, 243, 228, .8) 30%, rgba(251, 243, 228, 0) 100%); } }
 
 /* ---------- "What makes a refillery different" page (refillery/index.html) ---------- */
 .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
