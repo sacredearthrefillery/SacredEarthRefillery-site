@@ -357,4 +357,49 @@ document.documentElement.classList.add("js");
     }
     var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { build(); if (!running) frame(4000); }, 200); });
   }
+
+  /* ----- Closed-loop diagram (refillery page) -----
+     A dot travels around the circle; the step it is on lights up in the diagram and the list.
+     Tapping a step (or a number) jumps the dot there. Reduced motion: no travelling, tapping still works. */
+  var loopSvg = document.querySelector(".loop-diagram");
+  if (loopSvg) {
+    var dot = loopSvg.querySelector(".loop-dot");
+    var nodes = loopSvg.querySelectorAll(".loop-node");
+    var stepEls = document.querySelectorAll(".loop-step");
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var LAP = 16000, t0 = performance.now(), offset = 0, current = -1, loopRunning = false;
+    var setActive = function (i) {
+      if (i === current) return; current = i;
+      for (var k = 0; k < nodes.length; k++) nodes[k].classList.toggle("is-active", k === i);
+      for (var m = 0; m < stepEls.length; m++) stepEls[m].classList.toggle("is-active", m === i);
+    };
+    var place = function (frac) {
+      var a = frac * Math.PI * 2 - Math.PI / 2;
+      dot.setAttribute("cx", (200 + 140 * Math.cos(a)).toFixed(1));
+      dot.setAttribute("cy", (200 + 140 * Math.sin(a)).toFixed(1));
+      setActive(Math.floor(((frac + 0.125) % 1) * 4));
+    };
+    var loopTick = function (now) {
+      if (!loopRunning) return;
+      place((((now - t0) / LAP) + offset) % 1);
+      requestAnimationFrame(loopTick);
+    };
+    var jump = function (i) {
+      offset = i / 4 - ((performance.now() - t0) / LAP) % 1;
+      if (offset < 0) offset += 1;
+      place(i / 4);
+    };
+    for (var n = 0; n < nodes.length; n++) (function (i) { nodes[i].addEventListener("click", function () { jump(i); }); })(n);
+    for (var q = 0; q < stepEls.length; q++) (function (i) {
+      stepEls[i].querySelector("button").addEventListener("click", function () { jump(i); });
+    })(q);
+    place(0);
+    if (!still) {
+      var loopStart = function () { if (!loopRunning) { loopRunning = true; requestAnimationFrame(loopTick); } };
+      var loopStop = function () { loopRunning = false; };
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (en) { en[0].isIntersecting ? loopStart() : loopStop(); }).observe(loopSvg);
+      } else { loopStart(); }
+    }
+  }
 })();
