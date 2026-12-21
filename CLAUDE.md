@@ -16,7 +16,7 @@ The person asking for changes is the business owner, not a developer. Keep expla
 | Instagram posts | `index.html`, "INSTAGRAM" section: one `insta-slide` block per hand-picked post (the owner has a personal account, so no automatic feed). If she ever switches to a professional account, a Behold.so JSON link in `data-feed` turns on the automatic feed |
 | Colors and fonts | `css/style.css`, the `:root` block at the top |
 | Logo | `images/logo.webp` (big, homepage hero) and `images/logo-small.webp` (header). Tab icon: `images/favicon.svg` |
-| Photos | `images/` — keep the same file names, or update the `src` in `index.html` |
+| Photos | `images/` — keep the same file names, or update the `src` in `index.html`. Photos in `.photo-grid`, `.how-photos` and `.gallery` open big when tapped; on computers they show as small side-scrolling strips |
 
 ## Hours format (`content/hours.json`)
 
@@ -46,7 +46,7 @@ The person asking for changes is the business owner, not a developer. Keep expla
 - Logo: the "Sacred Earth" groovy wordmark with flowers, butterflies and a peace sign. It should be one of the first things visitors see (homepage hero). The logo files have a transparent background; keep them on light backgrounds (cream/sand).
 - Brand colors: #E59A45 orange, #CE5531 red-orange, #9D3122 deep red, #784322 brown, #9BBEA3 sage, #255556 teal, #897D31 olive. They are set as variables in `css/style.css`. Olive and orange are too light for small text on cream: use them for large headings, backgrounds or buttons with dark text.
 - Brand font "Hippie Flower" (FontSpace) appears only inside the logo image. Website headings use Caprasimo (a free 70s-style font the owner chose to go with Hippie Flower; it has one weight, so keep headings at font-weight 400) and body text uses Nunito (Google Fonts). Only add Hippie Flower as a web font if the owner confirms its license allows website use and supplies the font file.
-- The storefront (address, hours) comes before the trailer on the homepage. Gwen, the trailer, is in the "Markets & events" section.
+- The storefront (address, hours) comes before the trailer on the homepage. Gwen, the trailer, and the weekly "Yoga with Ryan" card (Tuesdays 10 AM, also live on Insight Timer in the colder season) are in the "Markets, events & workshops" section (`#markets`).
 
 ## Rules
 - Always keep JSON valid (double quotes, commas between items, no trailing comma). Validate before committing.
