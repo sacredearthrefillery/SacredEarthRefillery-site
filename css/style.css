@@ -456,3 +456,4 @@ blockquote.instagram-media a { font-weight: 800; color: var(--teal); }
   .loop-step.is-active button { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .loop-arrow { animation: none; } }
+.center.section-head p { margin-left: auto; margin-right: auto; }
