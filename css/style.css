@@ -372,3 +372,7 @@ blockquote.instagram-media a { font-weight: 800; color: var(--teal); }
 .lightbox .lb-close { top: 18px; right: 18px; }
 .lightbox .lb-prev { left: 18px; top: 50%; }
 .lightbox .lb-next { right: 18px; top: 50%; }
+/* Computers: Instagram posts as a smaller side-scrolling strip (Instagram's embeds can't be narrower than 326px, so the strip is scaled down) */
+@media (min-width: 861px) {
+  .insta-track:has(.insta-slide) { zoom: .74; grid-auto-columns: 340px; gap: 20px; }
+}
