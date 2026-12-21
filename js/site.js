@@ -222,15 +222,139 @@ document.documentElement.classList.add("js");
     });
   }
 
-  /* ----- Daisy field video behind the hero -----
-     People who ask their device for less motion get the still photo instead. */
-  var heroVid = document.querySelector(".hero-video");
-  if (heroVid) {
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      heroVid.removeAttribute("autoplay"); heroVid.pause();
-    } else {
-      var p = heroVid.play && heroVid.play();
-      if (p && p.catch) p.catch(function () {});
+  /* ----- Wildflower meadow behind the hero logo -----
+     Three layers of flowers and grasses sway in the breeze; the layers shift a little
+     with the mouse and with scrolling, so the meadow feels deep. Butterflies drift by. */
+  var meadow = document.querySelector(".hero-meadow");
+  if (meadow && meadow.getContext) {
+    var ctx = meadow.getContext("2d");
+    var COLORS = ["#E59A45", "#CE5531", "#9D3122", "#E59A45", "#CE5531", "#9BBEA3", "#897D31", "#F6E2C6"];
+    var STEMS = ["#897D31", "#6F7A3A", "#9BBEA3", "#5E6B32"];
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var W = 0, H = 0, plants = [], flies = [], mx = 0, tmx = 0, sy = 0, running = false, raf = 0;
+    var rnd = function (a, b) { return a + Math.random() * (b - a); };
+    var pick = function (arr) { return arr[Math.floor(Math.random() * arr.length)]; };
+
+    var build = function () {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = meadow.clientWidth; H = meadow.clientHeight;
+      meadow.width = W * dpr; meadow.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      plants = [];
+      // depth: 0 = far (small, pale, slow), 2 = near (big, bold)
+      [0, 1, 2].forEach(function (d) {
+        var count = Math.round(W / [9, 14, 22][d]);
+        for (var i = 0; i < count; i++) {
+          var kind = Math.random();
+          plants.push({
+            d: d, x: rnd(-20, W + 20),
+            h: H * rnd([0.3, 0.4, 0.45][d], [0.5, 0.62, 0.8][d]),
+            phase: rnd(0, Math.PI * 2), speed: rnd(0.5, 0.9) * [0.7, 0.85, 1][d],
+            sway: rnd(4, 10) * [0.6, 0.9, 1.3][d],
+            type: kind < 0.22 ? "grass" : kind < 0.5 ? "daisy" : kind < 0.82 ? "poppy" : "bud",
+            r: rnd(3.5, 6.5) * [0.9, 1.5, 2.4][d],
+            color: pick(COLORS), stem: pick(STEMS), lean: rnd(-0.15, 0.15)
+          });
+        }
+      });
+      plants.sort(function (a, b) { return a.d - b.d; });
+      flies = [];
+      for (var k = 0; k < Math.max(2, Math.round(W / 420)); k++) {
+        flies.push({ x: rnd(0, W), y: rnd(H * 0.15, H * 0.6), vx: rnd(0.25, 0.5) * (Math.random() < 0.5 ? -1 : 1), phase: rnd(0, 6), color: pick(["#E59A45", "#CE5531", "#255556"]) });
+      }
+    };
+
+    var drawFlower = function (p, x, y) {
+      ctx.save(); ctx.translate(x, y);
+      if (p.type === "daisy") {
+        ctx.fillStyle = p.d === 0 ? "#FBF3E4" : "#FFFDF7";
+        for (var i = 0; i < 8; i++) {
+          ctx.rotate(Math.PI / 4);
+          ctx.beginPath(); ctx.ellipse(p.r * 1.1, 0, p.r * 0.95, p.r * 0.38, 0, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = "#E59A45"; ctx.beginPath(); ctx.arc(0, 0, p.r * 0.55, 0, Math.PI * 2); ctx.fill();
+      } else if (p.type === "poppy") {
+        ctx.fillStyle = p.color;
+        for (var j = 0; j < 5; j++) {
+          ctx.rotate((Math.PI * 2) / 5);
+          ctx.beginPath(); ctx.arc(p.r * 0.75, 0, p.r * 0.85, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = "#3B2210"; ctx.beginPath(); ctx.arc(0, 0, p.r * 0.35, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.ellipse(0, 0, p.r * 0.55, p.r * 0.95, 0, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    };
+
+    var frame = function (t) {
+      t = (t || 0) / 1000;
+      mx += (tmx - mx) * 0.05;
+      ctx.clearRect(0, 0, W, H);
+      var breeze = Math.sin(t * 0.35) * 0.6 + 0.4; // gusts come and go
+      var hillDrawn = -1;
+      var hill = function (d) {
+        var base = H * [0.72, 0.84, 0.95][d] + sy * (d + 1) * 0.08, amp = H * [0.07, 0.05, 0.035][d], off = mx * (d + 1) * 6;
+        ctx.globalAlpha = [0.35, 0.45, 0.55][d];
+        ctx.fillStyle = ["#DCE6D2", "#C9D9C3", "#F6E2C6"][d];
+        ctx.beginPath(); ctx.moveTo(0, H);
+        for (var x = 0; x <= W + 20; x += 20) ctx.lineTo(x, base - Math.sin((x + off) * [0.004, 0.006, 0.009][d] + d * 2) * amp);
+        ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+      };
+      for (var i = 0; i < plants.length; i++) {
+        var p = plants[i];
+        if (p.d !== hillDrawn) { hill(p.d); hillDrawn = p.d; }
+        var depthShift = (p.d + 1) * 6;
+        var bx = p.x + mx * depthShift, by = H + sy * (p.d + 1) * 0.08;
+        var bend = Math.sin(t * p.speed + p.phase + p.x * 0.01) * p.sway * (0.6 + breeze * 0.6) + p.lean * p.h;
+        var tx = bx + bend, ty = by - p.h;
+        ctx.globalAlpha = [0.5, 0.75, 1][p.d];
+        ctx.strokeStyle = p.stem; ctx.lineCap = "round";
+        if (p.type === "grass") {
+          ctx.lineWidth = [1, 1.4, 2][p.d];
+          for (var g = -1; g <= 1; g++) {
+            ctx.beginPath(); ctx.moveTo(bx + g * 3, by);
+            ctx.quadraticCurveTo(bx + g * 4 + bend * 0.3, by - p.h * 0.55, tx + g * 6 + bend * 0.4, ty + Math.abs(g) * p.h * 0.18);
+            ctx.stroke();
+          }
+        } else {
+          ctx.lineWidth = [1.1, 1.6, 2.4][p.d];
+          ctx.beginPath(); ctx.moveTo(bx, by);
+          ctx.quadraticCurveTo(bx + bend * 0.25, by - p.h * 0.5, tx, ty); ctx.stroke();
+          // a leaf partway up
+          ctx.fillStyle = p.stem;
+          ctx.beginPath(); ctx.ellipse(bx + bend * 0.15 + 5, by - p.h * 0.35, p.r * 0.9, p.r * 0.3, -0.6, 0, Math.PI * 2); ctx.fill();
+          drawFlower(p, tx, ty);
+        }
+      }
+      ctx.globalAlpha = 0.9;
+      flies.forEach(function (f) {
+        if (!reduce) {
+          f.x += f.vx; f.y += Math.sin(t * 1.3 + f.phase) * 0.35;
+          if (f.x > W + 30) f.x = -30; if (f.x < -30) f.x = W + 30;
+        }
+        var flap = Math.abs(Math.sin(t * 9 + f.phase)) * 0.8 + 0.2;
+        ctx.save(); ctx.translate(f.x + mx * 20, f.y); ctx.fillStyle = f.color;
+        ctx.beginPath(); ctx.ellipse(-4 * flap, -2, 5 * flap, 4, -0.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(4 * flap, -2, 5 * flap, 4, 0.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#3B2210"; ctx.fillRect(-0.8, -5, 1.6, 8);
+        ctx.restore();
+      });
+      ctx.globalAlpha = 1;
+      if (running) raf = requestAnimationFrame(frame);
+    };
+
+    var start = function () { if (!running && !reduce) { running = true; raf = requestAnimationFrame(frame); } };
+    var stop = function () { running = false; cancelAnimationFrame(raf); };
+    build(); frame(4000);
+    if (!reduce) {
+      window.addEventListener("mousemove", function (e) { tmx = (e.clientX / window.innerWidth - 0.5) * 2; }, { passive: true });
+      window.addEventListener("scroll", function () { sy = window.scrollY; }, { passive: true });
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }).observe(meadow);
+      } else { start(); }
+      document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });
     }
+    var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { build(); if (!running) frame(4000); }, 200); });
   }
 })();
