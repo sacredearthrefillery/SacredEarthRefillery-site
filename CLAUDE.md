@@ -16,7 +16,7 @@ The person asking for changes is the business owner, not a developer. Keep expla
 | Refill prices (per ounce) and the "Plastic-free swaps" lists | `index.html`, "WHAT WE CARRY" section. Prices come from the owner's Square item list |
 | Instagram posts | `index.html`, "INSTAGRAM" section: one `insta-slide` block per hand-picked post (the owner has a personal account, so no automatic feed). If she ever switches to a professional account, a Behold.so JSON link in `data-feed` turns on the automatic feed |
 | Colors and fonts | `css/style.css`, the `:root` block at the top |
-| Logo | `images/logo.webp` (big, homepage hero) and `images/logo-small.webp` (header). Tab icon: `images/favicon.svg` (a white peace sign on a brown circle), with `images/favicon-96.png`, `images/apple-touch-icon.png` and `favicon.ico` made from it |
+| Logo | `images/logo.webp` (big, homepage hero) and `images/logo-small.webp` (header). Tab icon: `images/favicon.svg` (a white peace sign on brown, ringed in orange and red-orange), with `images/favicon-96.png`, `images/apple-touch-icon.png` and `favicon.ico` made from it |
 | Photos | `images/` — keep the same file names, or update the `src` in `index.html`. Photos in `.photo-grid`, `.how-photos` and `.gallery` open big when tapped; on computers they show as small side-scrolling strips |
 
 ## Hours format (`content/hours.json`)
