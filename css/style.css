@@ -23,7 +23,7 @@
   --muted: #5A3A22;         /* softer text */
   --dark: #3B2210;          /* footer */
 
-  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --display: "DynaPuff", "Nunito", system-ui, sans-serif;
   --sans: "Nunito", "Helvetica Neue", Arial, sans-serif;
 
   --wrap: 1160px;
