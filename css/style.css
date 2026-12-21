@@ -341,3 +341,38 @@ blockquote.instagram-media a { font-weight: 800; color: var(--teal); }
 .ayur-card dt { font-weight: 800; color: var(--orange); margin-top: 14px; }
 .ayur-card dt:first-child { margin-top: 0; }
 .ayur-card dd { margin: 4px 0 0; }
+
+/* Weekly yoga card (Events & workshops) */
+.yoga-card { background: var(--sand); border-radius: 22px; padding: 22px 26px; margin: 6px 0 22px; border-left: 10px solid var(--sage); }
+.yoga-card small { display: block; font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--red); }
+.yoga-card h3 { font-family: var(--display); font-weight: 400; font-size: 1.6rem; color: var(--teal); margin: 4px 0 2px; }
+.yoga-card .when { font-weight: 800; color: var(--brown); margin: 0 0 8px; font-size: 1rem; }
+.yoga-card p:last-child { margin: 0; font-size: 1rem; }
+
+/* Computers: photo groups become small side-scrolling strips (phones keep the bigger layout) */
+@media (min-width: 861px) {
+  .shop-photos { grid-template-columns: auto 1fr; gap: 48px; }
+  .photo-grid, .how-photos, .gallery {
+    display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 170px;
+    gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; justify-content: start;
+  }
+  .how-photos { margin-top: 44px; justify-content: center; }
+  .photo-grid img, .how-photos img, .gallery img { border-radius: 16px; scroll-snap-align: start; }
+}
+
+/* Tap-to-enlarge photos */
+.zoomable { cursor: zoom-in; transition: transform .25s ease, box-shadow .25s ease; }
+.zoomable:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(59, 34, 16, .18); }
+.lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(32, 18, 8, .92); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; gap: 14px; }
+.lightbox[hidden] { display: none; }
+.lightbox img { max-width: min(92vw, 900px); max-height: 78vh; width: auto; height: auto; border-radius: 18px; }
+.lightbox p { color: #F3E3CC; text-align: center; max-width: 640px; margin: 0; font-size: .95rem; }
+.lightbox button { position: absolute; background: rgba(251, 243, 228, .14); color: #fff; border: 0; width: 52px; height: 52px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; }
+.lightbox button:hover { background: rgba(251, 243, 228, .28); }
+.lightbox .lb-close { top: 18px; right: 18px; }
+.lightbox .lb-prev { left: 18px; top: 50%; }
+.lightbox .lb-next { right: 18px; top: 50%; }
+/* Computers: Instagram posts as a smaller side-scrolling strip (Instagram's embeds can't be narrower than 326px, so the strip is scaled down) */
+@media (min-width: 861px) {
+  .insta-track:has(.insta-slide) { zoom: .74; grid-auto-columns: 340px; gap: 20px; }
+}
