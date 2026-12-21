@@ -210,13 +210,17 @@ p { margin: 0 0 1em; }
 .insta-post .cap { position: absolute; inset: auto 0 0 0; padding: 40px 16px 14px; font-size: .9rem; line-height: 1.4; background: linear-gradient(transparent, rgba(59, 34, 16, .85)); opacity: 0; transition: opacity .3s; }
 .insta-post:hover .cap, .insta-post:focus-visible .cap { opacity: 1; }
 .insta-post .kind { position: absolute; top: 12px; right: 12px; background: rgba(59, 34, 16, .6); border-radius: 999px; padding: 3px 10px; font-size: .75rem; font-weight: 700; }
-.insta-track:has(.insta-fallback) { display: block; overflow: visible; }
+.insta-track:not(:has(.insta-slide, .insta-post)) { display: block; overflow: visible; }
+.insta-track:has(.insta-slide) { grid-auto-columns: minmax(326px, 380px); align-items: start; }
+.insta-slide { scroll-snap-align: start; min-width: 0; }
+.insta-slide .instagram-media { margin: 0 !important; min-width: 0 !important; width: 100% !important; border-radius: 16px !important; }
+.insta-track:has(.insta-slide) .insta-fallback { flex-direction: column; align-items: flex-start; justify-content: center; align-self: stretch; scroll-snap-align: start; }
 .insta-fallback { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; background: var(--card); border-radius: 20px; padding: 28px 32px; color: var(--brown); text-decoration: none; border-left: 10px solid var(--orange); }
 .insta-fallback:hover { color: var(--brown); }
 .insta-fallback strong { display: block; font-family: var(--display); font-weight: 400; font-size: 1.5rem; }
 .insta-fallback span { color: var(--muted); }
 @media (hover: none) { .insta-post .cap { opacity: 1; } }
-@media (max-width: 560px) { .insta-track { grid-auto-columns: 78%; } .insta-head h2 { font-size: 1.75rem; overflow-wrap: anywhere; } }
+@media (max-width: 560px) { .insta-track, .insta-track:has(.insta-slide) { grid-auto-columns: 88%; } .insta-head h2 { font-size: 1.75rem; overflow-wrap: anywhere; } }
 
 
 /* Soap photo strip */

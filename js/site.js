@@ -127,6 +127,18 @@ document.documentElement.classList.add("js");
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
 
+  /* ----- Hand-picked Instagram posts: show arrows when there's more than one ----- */
+  var track = document.getElementById("insta-feed");
+  if (track && !track.getAttribute("data-feed") && track.querySelectorAll(".insta-slide").length > 1) {
+    document.querySelectorAll(".insta-arrow").forEach(function (b) {
+      b.hidden = false;
+      b.addEventListener("click", function () {
+        var slide = track.querySelector(".insta-slide");
+        track.scrollBy({ left: +b.getAttribute("data-dir") * ((slide ? slide.getBoundingClientRect().width : 340) + 18) });
+      });
+    });
+  }
+
   /* ----- Instagram feed (homepage) -----
      Reads a Behold.so JSON feed link from data-feed on #insta-feed.
      With no link, the "See our latest posts" card stays. */
